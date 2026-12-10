@@ -1,0 +1,19 @@
+---
+import { wedding } from '../data/wedding';
+import Edge from './patterns/Edge.astro';
+import GeometricPattern from './patterns/GeometricPattern.astro';
+import Divider from './patterns/Divider.astro';
+---
+
+<footer
+  class="relative bg-maroon-deep px-6 pt-20 pb-[max(5rem,env(safe-area-inset-bottom))] text-center"
+>
+  <GeometricPattern id="pat-footer" opacity={0.13} />
+  <Edge color="var(--color-cream)" />
+  <div lang="ur" class="relative" data-reveal>
+    <p class="text-[1.1rem] text-balance text-gold-light">اللہ تعالیٰ اس رشتے کو بابرکت بنائے، آمین</p>
+    <Divider class="my-5 text-gold" />
+    <p class="text-[0.95rem] text-cream/80">منجانب</p>
+    <p class="text-[1.2rem] text-cream">{wedding.host.ur}</p>
+  </div>
+</footer>

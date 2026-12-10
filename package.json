@@ -1,0 +1,21 @@
+{
+  "name": "mubashar-wedding-card",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "og": "node tools/make-og.mjs"
+  },
+  "dependencies": {
+    "@fontsource/libre-caslon-text": "^5.3.1",
+    "@fontsource/pinyon-script": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "~7.3.8",
+    "gsap": "^3.15.1",
+    "tailwindcss": "^4.3.5"
+  }
+}

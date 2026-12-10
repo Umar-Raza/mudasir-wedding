@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import bismillah from '../assets/bismillah.webp';
+import GeometricPattern from './patterns/GeometricPattern.astro';
+import MughalArch from './patterns/MughalArch.astro';
+
+// Surah Ar-Rum 30:21, tarjuma Kanz ul Irfan (dawateislami.net/quran)
+const ayat = {
+  ar: 'وَ مِنْ اٰیٰتِهٖۤ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْۤا اِلَیْهَا وَ جَعَلَ بَیْنَكُمْ مَّوَدَّةً وَّ رَحْمَةًؕ-اِنَّ فِیْ ذٰلِكَ لَاٰیٰتٍ لِّقَوْمٍ یَّتَفَكَّرُوْنَ',
+  ur: 'اور اس کی نشانیوں سے ہے کہ اس نے تمہارے لئے تمہاری ہی جنس سے جوڑے بنائے تاکہ تم ان کی طرف آرام پاؤ اور تمہارے درمیان محبت اور رحمت رکھی۔ بے شک اس میں غوروفکر کرنے والوں کیلئے نشانیاں ہیں۔',
+  source: 'سورۃ الروم، آیت ۲۱',
+};
+---
+
+<section
+  class="relative flex min-h-svh flex-col justify-center overflow-hidden bg-maroon-deep px-6 pt-10 pb-16 text-center"
+  data-hero
+>
+  <GeometricPattern id="pat-hero" opacity={0.13} />
+
+  <!-- Mehrab ke andar Bismillah -->
+  <div class="relative mx-auto aspect-[300/360] w-full max-w-[330px] text-gold">
+    <!-- Mehrab ke andar sada rang, taake naqsh khattati ke peeche na aaye -->
+    <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 360" aria-hidden="true">
+      <path
+        d="M8 356V150C8 92 62 70 104 56C128 48 142 34 150 12C158 34 172 48 196 56C238 70 292 92 292 150V356Z"
+        fill="var(--color-maroon)"></path>
+      <path d="M2 356.5H298" stroke="var(--color-gold)" stroke-width="2.2"></path>
+    </svg>
+    <MughalArch />
+    <div class="absolute inset-x-[17.5%] top-[36%] bottom-[16%] grid place-items-center">
+      <Image src={bismillah} alt="بسم اللہ الرحمٰن الرحیم" loading="eager" class="w-full" data-wipe />
+    </div>
+  </div>
+
+  <div class="relative mx-auto mt-7 max-w-sm" data-hero-item>
+    <p lang="ar" class="text-[1.65rem] leading-[1.95] text-balance text-gold-light">
+      {ayat.ar}
+    </p>
+    <p lang="ur" class="mt-4 text-[1.1rem] text-balance text-cream/90">{ayat.ur}</p>
+    <p lang="ur" class="mt-1 text-[0.95rem] text-gold">{ayat.source}</p>
+  </div>
+</section>

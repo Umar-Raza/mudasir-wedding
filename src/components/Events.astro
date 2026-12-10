@@ -1,0 +1,103 @@
+---
+import { eventStart, mapLink, wedding } from '../data/wedding';
+import { dateParts, formatTime } from '../lib/format';
+import Edge from './patterns/Edge.astro';
+import GeometricPattern from './patterns/GeometricPattern.astro';
+import Countdown from './Countdown.astro';
+---
+
+<section class="relative bg-maroon px-5 pt-20 pb-16 text-center">
+  <GeometricPattern id="pat-events" opacity={0.14} />
+  <Edge color="var(--color-cream)" />
+
+  {
+    wedding.events.map((event) => {
+      const start = eventStart(event);
+      const { weekday, day, month, year } = dateParts(start);
+      return (
+        <article class="mehrab" data-reveal>
+          {/* Mehrab ki chhat; neeche wala hissa .mehrab-body hai */}
+          <svg class="block w-full" viewBox="0 0 300 120" aria-hidden="true">
+            <path
+              d="M1 121V104C1 64 58 48 104 38C128 32 142 22 150 4C158 22 172 32 196 38C242 48 299 64 299 104V121"
+              fill="var(--color-cream)"
+              stroke="var(--color-gold)"
+              stroke-width="1.6"
+            />
+            <path
+              d="M8 121V106C8 70 64 55 108 45C130 40 143 31 150 18C157 31 170 40 192 45C236 55 292 70 292 106V121"
+              fill="none"
+              stroke="var(--color-gold)"
+              stroke-width="0.8"
+            />
+          </svg>
+
+          <div class="mehrab-body">
+            <h2>
+              <span lang="ur" class="block text-[2rem] leading-[1.9] text-maroon">
+                {event.titleUr}
+              </span>
+              <span class="block font-script text-[2.7rem] leading-none text-maroon">{event.title}</span>
+            </h2>
+
+            <p class="mt-8 text-lg">{weekday}</p>
+            <p class="text-[4rem] leading-[1.1] text-maroon" data-count>{day}</p>
+            <p class="text-lg">
+              {month} {year}
+            </p>
+            <p class="mt-4 text-lg">
+              {event.meal && `${event.meal}, `}
+              {formatTime(start)}
+            </p>
+
+            <hr class="mx-auto my-7 w-24 border-gold" />
+
+            <p class="text-[1.35rem] leading-snug text-maroon">{event.venue}</p>
+            <p class="mx-auto mt-2 max-w-[17rem] text-[0.95rem] text-balance text-ink/85">{event.address}</p>
+
+            <a class="btn btn-solid mt-7" href={mapLink(event)} target="_blank" rel="noopener" data-unroll>
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 21.5s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z" />
+                <circle cx="12" cy="9.5" r="2.4" />
+              </svg>
+              View location
+            </a>
+          </div>
+        </article>
+      );
+    })
+  }
+
+  <Countdown target={wedding.events[0]} />
+</section>
+
+<style>
+  .mehrab {
+    position: relative;
+    max-width: 380px;
+    margin-inline: auto;
+  }
+  .mehrab-body {
+    position: relative;
+    display: flow-root;
+    margin-top: -1px;
+    padding: 0 1.75rem 2rem;
+    background: var(--color-cream);
+    border: 1.9px solid var(--color-gold);
+    border-top: 0;
+  }
+  .mehrab-body::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(2.67% - 1.5px) 7px;
+    border: 1px solid var(--color-gold);
+    border-top: 0;
+    pointer-events: none;
+  }
+  .mehrab-body > * {
+    position: relative;
+  }
+  .mehrab h2 {
+    margin-top: -2.9rem;
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Envelope from '../components/Envelope.astro';
+import Hero from '../components/Hero.astro';
+import Couple from '../components/Couple.astro';
+import Events from '../components/Events.astro';
+import Rsvp from '../components/Rsvp.astro';
+import Footer from '../components/Footer.astro';
+import MusicToggle from '../components/MusicToggle.astro';
+import { eventStart, wedding } from '../data/wedding';
+import { formatDateEn, formatTime } from '../lib/format';
+
+const [event] = wedding.events;
+const title = `${event.title}: ${wedding.groom.name}`;
+const description = `${formatDateEn(eventStart(event))}, ${formatTime(eventStart(event))}. ${event.venue}, Faisalabad`;
+---
+
+<Base title={title} description={description}>
+  <Envelope />
+
+  <main class="relative z-10 mx-auto max-w-[480px] overflow-hidden bg-cream">
+    <h1 class="sr-only">{title}</h1>
+    <Hero />
+    <Couple />
+    <Events />
+    <Rsvp />
+    <Footer />
+  </main>
+
+  <MusicToggle />
+</Base>
+
+<script>
+  import '../scripts/animations';
+</script>

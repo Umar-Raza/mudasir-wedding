@@ -1,0 +1,183 @@
+---
+import { wedding } from '../data/wedding';
+import GeometricPattern from './patterns/GeometricPattern.astro';
+
+const [event] = wedding.events;
+---
+
+<div
+  data-envelope
+  class="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-maroon-deep px-4 text-center"
+>
+  <GeometricPattern id="pat-envelope" opacity={0.13} />
+
+  <p lang="ur" class="relative text-[2.2rem] text-gold-light" data-env-text>دعوتِ {event.titleUr}</p>
+
+  <button type="button" data-env-open class="envelope relative mt-14" aria-label="Card kholein / Open the invitation">
+    <!-- Lifafe ka pichla hissa -->
+    <span class="env-back"></span>
+
+    <!-- Andar ka card -->
+    <span class="env-letter" data-env-letter>
+      <span lang="ur" class="text-[1.5rem] text-maroon">{wedding.groom.nameUr}</span>
+    </span>
+
+    <!-- Samne wali jeb -->
+    <svg class="env-front" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0L150 112L300 0V200H0Z" fill="#6a121b"></path>
+      <path d="M0 200L143 101Q150 96 157 101L300 200Z" fill="#731721"></path>
+    </svg>
+
+    <!-- Upar ka flap -->
+    <span class="env-flap" data-env-flap>
+      <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H300L158 115Q150 121 142 115Z" fill="#7c1a25"></path>
+        <path d="M10 0L145 108Q150 112 155 108L290 0" fill="none" stroke="var(--color-gold)" stroke-width="1"></path>
+      </svg>
+    </span>
+
+    <!-- Mohar -->
+    <svg class="env-seal" data-env-seal viewBox="0 0 100 100" aria-hidden="true">
+      <path
+        d="M50 3C62 2 70 7 79 12C90 18 94 28 96 40C99 53 95 63 90 74C84 86 74 92 62 95C50 99 38 97 27 92C14 86 8 77 4 64C1 51 3 40 8 29C14 17 23 9 34 5C39 3 44 4 50 3Z"
+        fill="#c5a05a"></path>
+      <circle cx="50" cy="50" r="36" fill="#b8924b" stroke="#96732f" stroke-width="1.5"></circle>
+      <polygon points="77.0,50.0 69.1,57.9 69.1,69.1 57.9,69.1 50.0,77.0 42.1,69.1 30.9,69.1 30.9,57.9 23.0,50.0 30.9,42.1 30.9,30.9 42.1,30.9 50.0,23.0 57.9,30.9 69.1,30.9 69.1,42.1" fill="none" stroke="#6f5220" stroke-width="2.2"></polygon>
+      <polygon points="63.0,50.0 59.2,53.8 59.2,59.2 53.8,59.2 50.0,63.0 46.2,59.2 40.8,59.2 40.8,53.8 37.0,50.0 40.8,46.2 40.8,40.8 46.2,40.8 50.0,37.0 53.8,40.8 59.2,40.8 59.2,46.2" fill="#6f5220"></polygon>
+    </svg>
+  </button>
+
+  <p lang="ur" class="relative mt-10 text-[1.1rem] text-cream/85" data-env-text>کھولنے کے لیے چھوئیں</p>
+</div>
+
+<style>
+  .envelope {
+    width: min(86vw, 360px);
+    aspect-ratio: 3 / 2;
+    perspective: 1200px;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    background: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .env-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 3px;
+    background: #560e17;
+    box-shadow: 0 10px 24px rgb(20 0 4 / 0.45);
+  }
+
+  .env-letter {
+    position: absolute;
+    inset: 7%;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    padding-top: 3%;
+    background: var(--color-cream);
+    outline: 1px solid var(--color-gold);
+    outline-offset: -7px;
+  }
+
+  .env-front {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .env-flap {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 60%;
+    z-index: 3;
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 2px 3px rgb(20 0 4 / 0.4));
+  }
+  .env-flap svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .env-seal {
+    position: absolute;
+    left: 50%;
+    top: 59%;
+    z-index: 4;
+    width: 76px;
+    height: 76px;
+    margin: -38px 0 0 -38px;
+    filter: drop-shadow(0 2px 3px rgb(20 0 4 / 0.5));
+    animation: nudge 4s ease-in-out 1.5s infinite;
+  }
+
+  /* Mohar thori thori der baad halki si hilti hai: "mujhe chhuo" */
+  @keyframes nudge {
+    0%,
+    80%,
+    100% {
+      transform: none;
+    }
+    84%,
+    92% {
+      transform: rotate(-9deg) scale(1.06);
+    }
+    88%,
+    96% {
+      transform: rotate(9deg) scale(1.06);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .env-seal {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const overlay = document.querySelector<HTMLElement>('[data-envelope]');
+  const button = overlay?.querySelector<HTMLButtonElement>('[data-env-open]');
+
+  function finish() {
+    overlay?.remove();
+    document.documentElement.classList.remove('locked');
+    window.dispatchEvent(new CustomEvent('card:opened'));
+  }
+
+  button?.addEventListener(
+    'click',
+    () => {
+      // Music isi click ke andar shuru hona chahiye (browser ka qanoon)
+      window.dispatchEvent(new CustomEvent('card:open'));
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) {
+        window.dispatchEvent(new CustomEvent('card:reveal'));
+        gsap.to(overlay, { autoAlpha: 0, duration: 0.4, onComplete: finish });
+        return;
+      }
+
+      gsap
+        .timeline({ onComplete: finish })
+        .to('[data-env-seal]', { autoAlpha: 0, duration: 0.35 })
+        .to('[data-env-flap]', { rotateX: 180, duration: 0.75, ease: 'power2.inOut' }, '-=0.05')
+        .set('[data-env-flap]', { zIndex: 0 }, '-=0.38')
+        .to('[data-env-letter]', { yPercent: -60, duration: 0.8, ease: 'power2.out' }, '-=0.15')
+        .to('[data-env-text]', { autoAlpha: 0, y: -10, duration: 0.4, stagger: 0.05 }, '<')
+        .to(button, { scale: 1.12, autoAlpha: 0, duration: 0.6, ease: 'power2.in' }, '+=0.25')
+        .add(() => window.dispatchEvent(new CustomEvent('card:reveal')), '-=0.2')
+        .to(overlay, { autoAlpha: 0, duration: 0.7, ease: 'power1.out' }, '-=0.25');
+    },
+    { once: true },
+  );
+</script>

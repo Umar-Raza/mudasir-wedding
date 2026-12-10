@@ -1,0 +1,22 @@
+---
+/**
+ * Kangoora: section ke upar latakti jhalar, upar wale section ke rang mein.
+ * Section ke bilkul shuru mein lagayen.
+ */
+interface Props {
+  color: string;
+}
+
+const { color } = Astro.props;
+const n = 13;
+const w = 30;
+const scallop = (x: number) => `C${x + w - 2} 11 ${x + w / 2 + 4} 9 ${x + w / 2} 18C${x + w / 2 - 4} 9 ${x + 2} 11 ${x} 0`;
+const line = (x: number) => `M${x} 5C${x + 2} 16 ${x + w / 2 - 4} 14 ${x + w / 2} 23C${x + w / 2 + 4} 14 ${x + w - 2} 16 ${x + w} 5`;
+const tiles = Array.from({ length: n }, (_, i) => i * w);
+---
+
+<svg data-edge class="absolute inset-x-0 -top-px w-full" viewBox={`0 0 ${n * w} 26`} aria-hidden="true" style="overflow:visible">
+  <rect y="-3" width={n * w} height="3.5" fill={color}></rect>
+  <path d={tiles.map((x) => `M${x + w} 0${scallop(x)}Z`).join('')} fill={color}></path>
+  <path d={tiles.map(line).join('')} fill="none" stroke="var(--color-gold)" stroke-width="1"></path>
+</svg>

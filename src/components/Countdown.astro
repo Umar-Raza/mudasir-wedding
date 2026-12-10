@@ -1,0 +1,69 @@
+---
+import { eventStart, type WeddingEvent } from '../data/wedding';
+
+interface Props {
+  target: WeddingEvent;
+}
+
+const { target } = Astro.props;
+const units = [
+  { key: 'd', ur: 'دن' },
+  { key: 'h', ur: 'گھنٹے' },
+  { key: 'm', ur: 'منٹ' },
+  { key: 's', ur: 'سیکنڈ' },
+];
+---
+
+<div class="relative mt-14 text-gold-light" data-countdown={eventStart(target).toISOString()} data-reveal>
+  <div data-countdown-grid>
+    <p lang="ur" class="text-[1.2rem]">ولیمے میں باقی ہیں</p>
+    <div lang="ur" class="mx-auto mt-4 grid max-w-[340px] grid-cols-4 divide-x divide-gold/50">
+      {
+        units.map((u) => (
+          <p>
+            <span class="block font-serif text-[2.1rem] leading-none tabular-nums" data-unit={u.key}>
+              --
+            </span>
+            <span class="mt-1 block text-[0.95rem]">{u.ur}</span>
+          </p>
+        ))
+      }
+    </div>
+  </div>
+  <p lang="ur" class="hidden text-[1.3rem]" data-countdown-done>الحمدللہ، آج {target.titleUr} ہے</p>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-countdown]');
+  if (root) {
+    const target = Date.parse(root.dataset.countdown!);
+    const cells = Object.fromEntries(
+      Array.from(root.querySelectorAll<HTMLElement>('[data-unit]')).map((el) => [el.dataset.unit!, el]),
+    );
+    const pad = (n: number) => String(n).padStart(2, '0');
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = (el: HTMLElement, text: string) => {
+      if (el.textContent === text) return;
+      el.textContent = text;
+      if (!still) el.animate([{ transform: 'translateY(-45%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'ease-out' });
+    };
+
+    const tick = () => {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        root.querySelector('[data-countdown-grid]')?.classList.add('hidden');
+        root.querySelector('[data-countdown-done]')?.classList.remove('hidden');
+        clearInterval(timer);
+        return;
+      }
+      show(cells.d, pad(Math.floor(diff / 86_400_000)));
+      show(cells.h, pad(Math.floor(diff / 3_600_000) % 24));
+      show(cells.m, pad(Math.floor(diff / 60_000) % 60));
+      show(cells.s, pad(Math.floor(diff / 1000) % 60));
+    };
+
+    const timer = setInterval(tick, 1000);
+    tick();
+  }
+</script>
