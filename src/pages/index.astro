@@ -11,8 +11,8 @@ import { eventStart, wedding } from '../data/wedding';
 import { formatDateEn, formatTime } from '../lib/format';
 
 const [event] = wedding.events;
-const title = `${event.title}: ${wedding.groom.name}`;
-const description = `${formatDateEn(eventStart(event))}, ${formatTime(eventStart(event))}. ${event.venue}, Faisalabad`;
+const title = `${event.title} Invitation | ${wedding.groom.name}`;
+const description = `You are cordially invited. ${formatDateEn(eventStart(event))}, ${formatTime(eventStart(event))}, ${event.venue}, Faisalabad`;
 ---
 
 <Base title={title} description={description}>

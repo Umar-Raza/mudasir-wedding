@@ -13,13 +13,14 @@ const ayat = {
 ---
 
 <section
-  class="relative flex min-h-svh flex-col justify-center overflow-hidden bg-maroon-deep px-6 pt-10 pb-16 text-center"
+  class="hero relative flex flex-col overflow-hidden bg-maroon-deep px-5 text-center"
   data-hero
 >
   <GeometricPattern id="pat-hero" opacity={0.13} />
 
-  <!-- Mehrab ke andar Bismillah -->
-  <div class="relative mx-auto aspect-[300/360] w-full max-w-[330px] text-gold">
+  <!-- Mehrab ke andar Bismillah. Likhai ke baad jitni jagah bache, mehrab utni bari hoti hai. -->
+  <div class="hero-top relative">
+  <div class="hero-arch text-gold">
     <!-- Mehrab ke andar sada rang, taake naqsh khattati ke peeche na aaye -->
     <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 360" aria-hidden="true">
       <path
@@ -32,12 +33,84 @@ const ayat = {
       <Image src={bismillah} alt="بسم اللہ الرحمٰن الرحیم" loading="eager" class="w-full" data-wipe />
     </div>
   </div>
+  </div>
 
-  <div class="relative mx-auto mt-7 max-w-sm" data-hero-item>
-    <p lang="ar" class="text-[1.65rem] leading-[1.95] text-balance text-gold-light">
+  <div class="relative mx-auto max-w-sm" data-hero-item>
+    <p lang="ar" class="hero-ayah text-balance text-gold-light">
       {ayat.ar}
     </p>
-    <p lang="ur" class="mt-4 text-[1.1rem] text-balance text-cream/90">{ayat.ur}</p>
-    <p lang="ur" class="mt-1 text-[0.95rem] text-gold">{ayat.source}</p>
+    <p lang="ur" class="hero-tarjuma text-balance text-cream/90">{ayat.ur}</p>
+    <p lang="ur" class="hero-source text-gold">{ayat.source}</p>
   </div>
+
+  <a class="hero-down" href="#dawat" aria-label="Neeche dekhein / Scroll down" data-hero-item>
+    <svg viewBox="0 0 24 14" fill="none" stroke="var(--color-gold-light)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 2.5L12 11L21 2.5"></path>
+    </svg>
+  </a>
 </section>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: clamp(0.9rem, 2.6svh, 2.5rem);
+  }
+  .hero-top {
+    flex: 1 1 0;
+    min-height: 150px;
+    max-height: 400px;
+    margin-block: auto clamp(0.4rem, 1.6svh, 1.5rem);
+  }
+  .hero-arch {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 300 / 360;
+    margin-inline: auto;
+  }
+  /* Likhai ka size phone ki lambai aur chaurai, dono ke hisab se */
+  .hero-ayah {
+    font-size: clamp(1.2rem, min(3.5svh, 6.5vw), 1.65rem);
+    line-height: 1.8;
+  }
+  .hero-tarjuma[lang] {
+    margin-top: clamp(0.2rem, 1svh, 0.9rem);
+    font-size: clamp(0.9rem, min(2.35svh, 4.4vw), 1.1rem);
+    line-height: 1.95;
+  }
+  .hero-source[lang] {
+    font-size: clamp(0.8rem, 2svh, 0.95rem);
+    line-height: 1.9;
+  }
+  .hero-down {
+    position: relative;
+    display: block;
+    align-self: center;
+    margin-bottom: auto;
+    padding: 0.5rem 1.5rem 0.8rem;
+  }
+  .hero-down svg {
+    width: 22px;
+    animation: down 1.8s ease-in-out infinite;
+  }
+  @keyframes down {
+    50% {
+      transform: translateY(5px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-down svg {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelector('.hero-down')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelector('#dawat')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+  });
+</script>

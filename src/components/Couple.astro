@@ -8,7 +8,7 @@ const { groom, host, invite } = wedding;
 const [first, ...rest] = groom.name.split(' ');
 ---
 
-<section class="relative px-6 pt-20 pb-20 text-center">
+<section id="dawat" class="relative px-6 pt-20 pb-20 text-center">
   <Edge color="var(--color-maroon-deep)" />
 
   <div lang="ur" data-reveal>
@@ -25,7 +25,7 @@ const [first, ...rest] = groom.name.split(' ');
     <p class="mt-2 whitespace-pre-line text-ink/80 italic">{invite.en}</p>
   </div>
   <h1 class="mt-6 font-script text-maroon" aria-label={groom.name}>
-    <span class="block text-[2.4rem] leading-tight" data-write>{first}</span>
-    <span class="block px-2 text-[clamp(2.9rem,14.5vw,3.7rem)] leading-tight whitespace-nowrap" data-write>{rest.join(' ')}</span>
+    <span class="block text-[clamp(2.7rem,13vw,3.4rem)] leading-[1.1]" data-write>{first}</span>
+    <span class="block text-[clamp(3.3rem,17.5vw,5rem)] leading-[1.1] whitespace-nowrap" data-write>{rest.join(' ')}</span>
   </h1>
 </section>

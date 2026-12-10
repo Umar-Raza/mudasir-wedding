@@ -69,6 +69,13 @@ export const wedding = {
 
   /** Background music. public/ folder mein `music.mp3` rakhein. File na ho to music button chhup jayega. */
   music: '/music.mp3',
+
+  /** Card ke bilkul aakhir mein banane wale ka naam. Naam par click se is number ki WhatsApp chat khulti hai. */
+  developer: {
+    name: 'Muhammad Umar',
+    whatsapp: '923107029087',
+    message: 'Assalam-o-Alaikum Umar! Maine Mudasir Qamar ka digital wedding card dekha, bohat acha laga. Mujhe bhi aisa card banwana hai.',
+  },
 };
 
 /* ---------- Helper functions (inhein badalne ki zaroorat nahi) ---------- */

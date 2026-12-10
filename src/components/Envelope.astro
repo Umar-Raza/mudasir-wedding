@@ -7,13 +7,13 @@ const [event] = wedding.events;
 
 <div
   data-envelope
-  class="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-maroon-deep px-4 text-center"
+  class="fixed inset-0 z-50 flex flex-col items-center justify-center cursor-pointer overflow-hidden bg-maroon-deep px-4 text-center"
 >
   <GeometricPattern id="pat-envelope" opacity={0.13} />
 
   <p lang="ur" class="relative text-[2.2rem] text-gold-light" data-env-text>دعوتِ {event.titleUr}</p>
 
-  <button type="button" data-env-open class="envelope relative mt-14" aria-label="Card kholein / Open the invitation">
+  <button type="button" data-env-open class="envelope relative mt-10" aria-label="Card kholein / Open the invitation">
     <!-- Lifafe ka pichla hissa -->
     <span class="env-back"></span>
 
@@ -36,18 +36,18 @@ const [event] = wedding.events;
       </svg>
     </span>
 
-    <!-- Mohar -->
-    <svg class="env-seal" data-env-seal viewBox="0 0 100 100" aria-hidden="true">
-      <path
-        d="M50 3C62 2 70 7 79 12C90 18 94 28 96 40C99 53 95 63 90 74C84 86 74 92 62 95C50 99 38 97 27 92C14 86 8 77 4 64C1 51 3 40 8 29C14 17 23 9 34 5C39 3 44 4 50 3Z"
-        fill="#c5a05a"></path>
-      <circle cx="50" cy="50" r="36" fill="#b8924b" stroke="#96732f" stroke-width="1.5"></circle>
-      <polygon points="77.0,50.0 69.1,57.9 69.1,69.1 57.9,69.1 50.0,77.0 42.1,69.1 30.9,69.1 30.9,57.9 23.0,50.0 30.9,42.1 30.9,30.9 42.1,30.9 50.0,23.0 57.9,30.9 69.1,30.9 69.1,42.1" fill="none" stroke="#6f5220" stroke-width="2.2"></polygon>
-      <polygon points="63.0,50.0 59.2,53.8 59.2,59.2 53.8,59.2 50.0,63.0 46.2,59.2 40.8,59.2 40.8,53.8 37.0,50.0 40.8,46.2 40.8,40.8 46.2,40.8 50.0,37.0 53.8,40.8 59.2,40.8 59.2,46.2" fill="#6f5220"></polygon>
-    </svg>
+    <!-- Mohar hi button hai: "Click" isi par likha hai -->
+    <span class="env-seal" data-env-seal>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path
+          d="M50 3C62 2 70 7 79 12C90 18 94 28 96 40C99 53 95 63 90 74C84 86 74 92 62 95C50 99 38 97 27 92C14 86 8 77 4 64C1 51 3 40 8 29C14 17 23 9 34 5C39 3 44 4 50 3Z"
+          fill="#c5a05a"></path>
+        <circle cx="50" cy="50" r="38" fill="#cfad69" stroke="#96732f" stroke-width="1.2"></circle>
+        <circle cx="50" cy="50" r="34.5" fill="none" stroke="#96732f" stroke-width=".6"></circle>
+      </svg>
+      <span>Click</span>
+    </span>
   </button>
-
-  <p lang="ur" class="relative mt-10 text-[1.1rem] text-cream/85" data-env-text>کھولنے کے لیے چھوئیں</p>
 </div>
 
 <style>
@@ -112,31 +112,58 @@ const [event] = wedding.events;
     left: 50%;
     top: 59%;
     z-index: 4;
-    width: 76px;
-    height: 76px;
-    margin: -38px 0 0 -38px;
-    filter: drop-shadow(0 2px 3px rgb(20 0 4 / 0.5));
-    animation: nudge 4s ease-in-out 1.5s infinite;
+    width: 108px;
+    height: 108px;
+    margin: -54px 0 0 -54px;
+    display: grid;
+    place-items: center;
+    color: var(--color-maroon-deep);
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+  .env-seal > * {
+    grid-area: 1 / 1;
+  }
+  .env-seal svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 3px 5px rgb(20 0 4 / 0.55));
+  }
+  .env-seal span {
+    position: relative;
+    font-size: 1.55rem;
+    line-height: 1;
+  }
+  /* Mohar ke peeche sunehri roshni, saans ki tarah */
+  .env-seal::before {
+    content: '';
+    grid-area: 1 / 1;
+    width: 190%;
+    height: 190%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(234 214 166 / 0.5), transparent);
+    animation: glow 2.4s ease-in-out infinite;
+  }
+  .envelope:active .env-seal {
+    scale: 0.94;
   }
 
-  /* Mohar thori thori der baad halki si hilti hai: "mujhe chhuo" */
-  @keyframes nudge {
+  @keyframes breathe {
+    50% {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes glow {
     0%,
-    80%,
     100% {
-      transform: none;
+      opacity: 0.25;
     }
-    84%,
-    92% {
-      transform: rotate(-9deg) scale(1.06);
-    }
-    88%,
-    96% {
-      transform: rotate(9deg) scale(1.06);
+    50% {
+      opacity: 1;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .env-seal {
+    .env-seal,
+    .env-seal::before {
       animation: none;
     }
   }
@@ -154,7 +181,8 @@ const [event] = wedding.events;
     window.dispatchEvent(new CustomEvent('card:opened'));
   }
 
-  button?.addEventListener(
+  // Poori screen par kahin bhi dabane se khul jata hai
+  overlay?.addEventListener(
     'click',
     () => {
       // Music isi click ke andar shuru hona chahiye (browser ka qanoon)

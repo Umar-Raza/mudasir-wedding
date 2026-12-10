@@ -108,17 +108,6 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     });
   });
 
-  /* ---------- 7. Tareekh ginti hui 28 tak ---------- */
-  gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
-    gsap.from(el, {
-      textContent: 1,
-      snap: { textContent: 1 },
-      duration: 1.4,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-    });
-  });
-
   // Fonts load hone ke baad positions dobara naapo
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   window.addEventListener('card:opened', () => ScrollTrigger.refresh(), { once: true });

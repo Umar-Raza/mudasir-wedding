@@ -3,10 +3,13 @@ import { wedding } from '../data/wedding';
 import Edge from './patterns/Edge.astro';
 import GeometricPattern from './patterns/GeometricPattern.astro';
 import Divider from './patterns/Divider.astro';
+
+const { developer } = wedding;
+const contact = `https://wa.me/${developer.whatsapp}?text=${encodeURIComponent(developer.message)}`;
 ---
 
 <footer
-  class="relative bg-maroon-deep px-6 pt-20 pb-[max(5rem,env(safe-area-inset-bottom))] text-center"
+  class="relative bg-maroon-deep px-6 pt-20 text-center"
 >
   <GeometricPattern id="pat-footer" opacity={0.13} />
   <Edge color="var(--color-cream)" />
@@ -15,5 +18,12 @@ import Divider from './patterns/Divider.astro';
     <Divider class="my-5 text-gold" />
     <p class="text-[0.95rem] text-cream/80">منجانب</p>
     <p class="text-[1.2rem] text-cream">{wedding.host.ur}</p>
+  </div>
+
+  <!-- Card yahan khatam; lakeer ke neeche sirf banane wale ka naam -->
+  <div class="relative -mx-6 mt-14 border-t border-gold/40">
+    <a class="block px-2 pt-4 pb-[max(1.1rem,env(safe-area-inset-bottom))] text-[clamp(0.78rem,3.6vw,0.85rem)] whitespace-nowrap text-cream/75" href={contact} target="_blank" rel="noopener">
+      Designed &amp; developed by <span class="text-gold-light underline decoration-gold/60 underline-offset-4 italic">{developer.name}</span>
+    </a>
   </div>
 </footer>

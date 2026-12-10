@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Name; src: url('../node_modules/@fontsource/italianno/files/italianno-latin-400-normal.woff2'); }
+  @font-face { font-family: Text; src: url('../node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-normal.woff2'); }
+  @font-face { font-family: Urdu; src: url('../src/assets/fonts/mehr-nastaliq.woff2'); size-adjust: 128%; }
+  body { margin: 0; width: 1200px; height: 630px; position: relative; overflow: hidden; text-align: center; color: #651119; }
+  svg { position: absolute; inset: 0; }
+  p { position: absolute; left: 0; right: 0; margin: 0; white-space: nowrap; }
+</style>
+<svg id="bg" width="1200" height="630" xmlns="http://www.w3.org/2000/svg"></svg>
+<p lang="ur" dir="rtl" style="top: 126px; font: 62px/2 Urdu; word-spacing: 0.14em">دعوتِ ولیمہ</p>
+<p style="top: 276px; font: 92px/1 Name">Muhammad</p>
+<p style="top: 362px; font: 122px/1 Name">Mudasir Qamar</p>
+<p style="top: 512px; font: 34px/1.3 Text; color: #33211a">Monday, 28 December 2026</p>
+<script>
+  const s = 60;
+  const star = (R) => Array.from({ length: 16 }, (_, i) => {
+    const a = (i * 22.5 * Math.PI) / 180, r = i % 2 ? R * 0.7654 : R;
+    return `${s / 2 + r * Math.cos(a)},${s / 2 + r * Math.sin(a)}`;
+  }).join(' ');
+  // Card wali mehrab: beech mein, taake chauras (square) preview mein bhi poori aaye
+  const arch = (i) => `M${270 + i} 640V${250 - i * 0.2}C${270 + i} ${150 + i} ${420 + i * 0.4} ${130 + i} ${500 + i * 0.2} ${100 + i}C${552 + i * 0.1} ${82 + i} ${582} ${60 + i} 600 ${18 + i * 1.5}C${618} ${60 + i} ${648 - i * 0.1} ${82 + i} ${700 - i * 0.2} ${100 + i}C${780 - i * 0.4} ${130 + i} ${930 - i} ${150 + i} ${930 - i} ${250 - i * 0.2}V640`;
+  document.getElementById('bg').innerHTML = `
+    <pattern id="p" width="${s}" height="${s}" patternUnits="userSpaceOnUse">
+      <polygon points="${star(30)}" fill="none" stroke="#c5a05a"/><polygon points="${star(12)}" fill="none" stroke="#c5a05a"/>
+    </pattern>
+    <rect width="1200" height="630" fill="#420b12"/><rect width="1200" height="630" fill="url(#p)" opacity=".28"/>
+    <path d="${arch(0)}" fill="#fbf5e7" stroke="#c5a05a" stroke-width="4"/>
+    <path d="${arch(16)}" fill="none" stroke="#c5a05a" stroke-width="1.8"/>`;
+</script>

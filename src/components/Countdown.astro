@@ -7,25 +7,34 @@ interface Props {
 
 const { target } = Astro.props;
 const units = [
-  { key: 'd', ur: 'دن' },
-  { key: 'h', ur: 'گھنٹے' },
-  { key: 'm', ur: 'منٹ' },
-  { key: 's', ur: 'سیکنڈ' },
+  { key: 'd', label: 'Days' },
+  { key: 'h', label: 'Hours' },
+  { key: 'm', label: 'Minutes' },
+  { key: 's', label: 'Seconds' },
 ];
+// Har hindse ke gird chhoti mehrab. Lakeer choti se shuru ho kar ghari ki tarah ghoomti hai.
+const arch = 'M40 2C42 9 46 12.5 52 15C62 19 78 24 78 42V97H2V42C2 24 18 19 28 15C34 12.5 38 9 40 2Z';
 ---
 
 <div class="relative mt-14 text-gold-light" data-countdown={eventStart(target).toISOString()} data-reveal>
-  <div data-countdown-grid>
-    <p lang="ur" class="text-[1.2rem]">ولیمے میں باقی ہیں</p>
-    <div lang="ur" class="mx-auto mt-4 grid max-w-[340px] grid-cols-4 divide-x divide-gold/50">
+  <div data-countdown-grid role="timer" aria-label="Countdown">
+    <p class="text-[1.3rem]">Countdown</p>
+    <div class="mx-auto mt-5 grid max-w-[360px] grid-cols-4 gap-2.5">
       {
         units.map((u) => (
-          <p>
-            <span class="block font-serif text-[2.1rem] leading-none tabular-nums" data-unit={u.key}>
-              --
-            </span>
-            <span class="mt-1 block text-[0.95rem]">{u.ur}</span>
-          </p>
+          <div>
+            <div class="tile" data-unit={u.key}>
+              <svg viewBox="0 0 80 99" aria-hidden="true">
+                <path d={arch} class="track" />
+                <path d={arch} class="run" pathLength="1" data-run />
+              </svg>
+              <div class="digits">
+                <span class="digit" data-digit><b>0</b></span>
+                <span class="digit" data-digit><b>0</b></span>
+              </div>
+            </div>
+            <p class="mt-2 text-[0.85rem]">{u.label}</p>
+          </div>
         ))
       }
     </div>
@@ -33,37 +42,174 @@ const units = [
   <p lang="ur" class="hidden text-[1.3rem]" data-countdown-done>الحمدللہ، آج {target.titleUr} ہے</p>
 </div>
 
+<style>
+  .tile {
+    position: relative;
+    aspect-ratio: 80 / 99;
+  }
+  .tile svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .track {
+    fill: var(--color-maroon-deep);
+    stroke: rgb(197 160 90 / 0.35);
+    stroke-width: 1.2;
+  }
+  .run {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1s linear;
+  }
+  /* Hindse mehrab ke andar hi rehte hain, upar neeche dhundla kar ghayab hote hain */
+  .digits {
+    position: absolute;
+    inset: 24% 0 4%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 8.6vw, 2.2rem);
+    line-height: 1;
+    -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+    mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+  }
+  .digit {
+    display: grid;
+    width: 0.62em;
+    place-items: center;
+  }
+  .digit :global(b) {
+    grid-area: 1 / 1;
+    font-weight: 400;
+    will-change: transform;
+  }
+</style>
+
 <script>
   const root = document.querySelector<HTMLElement>('[data-countdown]');
   if (root) {
     const target = Date.parse(root.dataset.countdown!);
-    const cells = Object.fromEntries(
-      Array.from(root.querySelectorAll<HTMLElement>('[data-unit]')).map((el) => [el.dataset.unit!, el]),
-    );
-    const pad = (n: number) => String(n).padStart(2, '0');
-
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const show = (el: HTMLElement, text: string) => {
-      if (el.textContent === text) return;
-      el.textContent = text;
-      if (!still) el.animate([{ transform: 'translateY(-45%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'ease-out' });
-    };
+    const tiles = Array.from(root.querySelectorAll<HTMLElement>('[data-unit]')).map((el) => ({
+      key: el.dataset.unit!,
+      run: el.querySelector<SVGPathElement>('[data-run]')!,
+      digits: Array.from(el.querySelectorAll<HTMLElement>('[data-digit]')),
+    }));
 
-    const tick = () => {
-      const diff = target - Date.now();
-      if (diff <= 0) {
-        root.querySelector('[data-countdown-grid]')?.classList.add('hidden');
-        root.querySelector('[data-countdown-done]')?.classList.remove('hidden');
-        clearInterval(timer);
+    /** Purana hinda neeche utar jata hai, naya upar se aata hai */
+    const roll = (cell: HTMLElement, value: string, duration = 520) => {
+      if (cell.dataset.value === value) return;
+      cell.dataset.value = value;
+      const old = cell.lastElementChild as HTMLElement;
+      if (still || document.hidden) {
+        cell.replaceChildren(old);
+        old.textContent = value;
         return;
       }
-      show(cells.d, pad(Math.floor(diff / 86_400_000)));
-      show(cells.h, pad(Math.floor(diff / 3_600_000) % 24));
-      show(cells.m, pad(Math.floor(diff / 60_000) % 60));
-      show(cells.s, pad(Math.floor(diff / 1000) % 60));
+      const next = document.createElement('b');
+      next.textContent = value;
+      cell.replaceChildren(old, next);
+      old.animate(
+        [
+          { transform: 'none', opacity: 1, filter: 'blur(0)' },
+          { transform: 'translateY(110%) scale(.8)', opacity: 0, filter: 'blur(3px)' },
+        ],
+        { duration: duration * 0.7, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' },
+      ).onfinish = () => old.remove();
+      next.animate(
+        [
+          { transform: 'translateY(-110%) scale(.8)', opacity: 0, filter: 'blur(3px)' },
+          { transform: 'none', opacity: 1, filter: 'blur(0)' },
+        ],
+        { duration, easing: 'cubic-bezier(.2,1.35,.4,1)' },
+      );
     };
 
-    const timer = setInterval(tick, 1000);
+    const read = () => {
+      const left = Math.max(0, target - Date.now());
+      const d = Math.floor(left / 86_400_000);
+      const h = Math.floor(left / 3_600_000) % 24;
+      const m = Math.floor(left / 60_000) % 60;
+      const s = Math.floor(left / 1000) % 60;
+      return {
+        left,
+        text: { d, h, m, s } as Record<string, number>,
+        // Sirf second wali mehrab ki lakeer chalti hai, har minute mein ek chakkar
+        part: { d: 1, h: 1, m: 1, s: (s + 1) / 60 } as Record<string, number>,
+      };
+    };
+
+    let started = false;
+    let timer: ReturnType<typeof setTimeout>;
+
+    const tick = () => {
+      const now = read();
+      if (now.left <= 0) {
+        root.querySelector('[data-countdown-grid]')?.classList.add('hidden');
+        root.querySelector('[data-countdown-done]')?.classList.remove('hidden');
+        return;
+      }
+      if (started) {
+        for (const t of tiles) {
+          const text = String(now.text[t.key]).padStart(2, '0');
+          t.digits.forEach((cell, i) => roll(cell, text[i]));
+          t.run.style.strokeDashoffset = String(1 - now.part[t.key]);
+        }
+      }
+      // Agle second ke theek shuru mein
+      timer = setTimeout(tick, (now.left % 1000) + 5);
+    };
+
+    /** Pehli dafa nazar aane par: hindse tezi se ghoom kar apni jagah rukte hain */
+    const spin = () => {
+      const now = read();
+      tiles.forEach((t, ti) => {
+        t.run.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.3,0,.2,1)';
+        t.run.style.strokeDashoffset = String(1 - now.part[t.key]);
+        setTimeout(() => (t.run.style.transition = ''), 1700);
+        const text = String(now.text[t.key]).padStart(2, '0');
+        t.digits.forEach((cell, i) => {
+          const steps = 5 + ti * 2 + i * 2;
+          for (let n = 0; n < steps; n++) {
+            setTimeout(() => roll(cell, String((Number(text[i]) + steps - 1 - n) % 10), n === steps - 1 ? 650 : 170), n * 95);
+          }
+        });
+      });
+      setTimeout(() => {
+        started = true;
+        clearTimeout(timer);
+        tick();
+      }, 1700);
+    };
+
     tick();
+    if (still) {
+      started = true;
+      clearTimeout(timer!);
+      tick();
+    } else {
+      new IntersectionObserver(
+        (entries, io) => {
+          if (!entries.some((x) => x.isIntersecting)) return;
+          io.disconnect();
+          spin();
+        },
+        { threshold: 0.5 },
+      ).observe(root.querySelector('[data-countdown-grid]')!);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden || !started) return;
+      clearTimeout(timer);
+      tick();
+    });
   }
 </script>
