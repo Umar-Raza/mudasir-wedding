@@ -1,0 +1,141 @@
+---
+import { eventStart, wedding } from '../data/wedding';
+import { dateParts, formatTime } from '../lib/format';
+import { googleCalendarUrl } from '../lib/calendar';
+import Edge from './patterns/Edge.astro';
+
+const { phones } = wedding.contact;
+const [event] = wedding.events;
+const start = eventStart(event);
+const { weekday, day, month, year } = dateParts(start);
+const tel = (n: string) => `tel:+92${n.replace(/\D/g, '').replace(/^0/, '')}`;
+---
+
+<section class="relative px-6 pt-20 pb-16 text-center">
+  <Edge color="var(--color-maroon)" />
+  <div class="mx-auto max-w-[340px]">
+    <!-- Calendar -->
+    <a class="cal" href={googleCalendarUrl(event)} target="_blank" rel="noopener" data-cal-open data-reveal>
+      <span class="leaf" aria-hidden="true">
+        <span>{month.slice(0, 3)}</span>
+        <b>{day}</b>
+      </span>
+      <span class="text-left">
+        <b class="block text-[1.15rem] font-normal text-maroon">Add to calendar</b>
+        <span class="block text-[0.9rem] text-ink/80">{weekday}, {day} {month} {year}</span>
+        <span class="block text-[0.9rem] text-ink/80">{formatTime(start)}, {event.venue}</span>
+      </span>
+    </a>
+
+    <div class="mt-10" data-reveal>
+      <p class="text-[1.1rem]">Contact</p>
+      <p class="mt-1 flex flex-wrap justify-center gap-x-7 text-[1.2rem]">
+        {
+          phones.map((n) => (
+            <a class="py-2.5 whitespace-nowrap text-maroon underline decoration-gold underline-offset-4" href={tel(n)} aria-label={`Call ${n}`}>
+              {n}
+            </a>
+          ))
+        }
+      </p>
+    </div>
+  </div>
+
+  <!-- Neeche se aane wali calendar ki sheet -->
+  <dialog class="sheet" data-cal-sheet aria-label="Add to calendar">
+    <p class="text-[1.2rem] text-maroon">Add to calendar</p>
+    <p class="mt-1 text-[0.95rem] text-ink/80">{event.title}, {weekday} {day} {month}, {formatTime(start)}</p>
+    <div class="mt-6 space-y-3">
+      <a class="btn btn-solid" href={googleCalendarUrl(event)} target="_blank" rel="noopener" data-cal="google">Google Calendar</a>
+      <a class="btn btn-solid" href={`/calendar/${event.key}.ics`} data-cal="apple">Apple / Outlook</a>
+      <button type="button" class="btn" data-cal-close>Close</button>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .cal {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1rem 0;
+    border-block: 1px solid var(--color-gold);
+    line-height: 1.45;
+    transition: transform 0.18s ease-out;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cal:active {
+    transform: scale(0.98);
+  }
+  .leaf {
+    display: grid;
+    width: 4.25rem;
+    border: 1px solid var(--color-maroon);
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+    text-align: center;
+    color: var(--color-maroon);
+  }
+  .leaf span {
+    background: var(--color-maroon);
+    color: var(--color-cream);
+    font-size: 0.85rem;
+    line-height: 1.5rem;
+  }
+  .leaf b {
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 2.9rem;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: none;
+    margin: auto auto 0;
+    padding: 1.75rem 1.75rem max(1.75rem, env(safe-area-inset-bottom));
+    border-top: 3px solid var(--color-gold);
+    border-radius: 16px 16px 0 0;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    text-align: center;
+  }
+  .sheet::backdrop {
+    background: rgb(40 5 10 / 0.6);
+  }
+  .sheet[open] {
+    animation: sheet-up 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sheet[open] {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // ---------- Calendar ki sheet ----------
+  const sheet = document.querySelector<HTMLDialogElement>('[data-cal-sheet]');
+  if (sheet?.showModal) {
+    document.querySelector('[data-cal-open]')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      sheet.showModal();
+    });
+    sheet.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === sheet || t.closest('[data-cal-close], [data-cal]')) sheet.close();
+    });
+    // iPhone / Mac par Apple wala option upar
+    if (/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)) {
+      const apple = sheet.querySelector('[data-cal="apple"]')!;
+      apple.parentElement!.prepend(apple);
+    }
+  }
+</script>

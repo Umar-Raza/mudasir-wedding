@@ -16,14 +16,14 @@ const contact = `https://wa.me/${developer.whatsapp}?text=${encodeURIComponent(d
   <div lang="ur" class="relative" data-reveal>
     <p class="text-[1.1rem] text-balance text-gold-light">اللہ تعالیٰ اس رشتے کو بابرکت بنائے، آمین</p>
     <Divider class="my-5 text-gold" />
-    <p class="text-[0.95rem] text-cream/80">منجانب</p>
-    <p class="text-[1.2rem] text-cream">{wedding.host.ur}</p>
+    <p class="text-[0.95rem] text-cream/80">{wedding.closing.label}</p>
+    <p class="text-[1.2rem] text-cream">{wedding.closing.name}</p>
   </div>
 
   <!-- Card yahan khatam; lakeer ke neeche sirf banane wale ka naam -->
   <div class="relative -mx-6 mt-14 border-t border-gold/40">
     <a class="block px-2 pt-4 pb-[max(1.1rem,env(safe-area-inset-bottom))] text-[clamp(0.78rem,3.6vw,0.85rem)] whitespace-nowrap text-cream/75" href={contact} target="_blank" rel="noopener">
-      Designed &amp; developed by <span class="text-gold-light underline decoration-gold/60 underline-offset-4 italic">{developer.name}</span>
+      Designed &amp; developed by <span class="text-gold-light underline decoration-gold/60 underline-offset-4 font-bold italic">{developer.name}</span><svg class="ms-1.5 inline-block h-[0.75em] w-[0.75em] text-gold-light" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10L10 2M4 2H10V8"></path></svg>
     </a>
   </div>
 </footer>

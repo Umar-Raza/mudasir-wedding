@@ -11,21 +11,21 @@ const [first, ...rest] = groom.name.split(' ');
 <section id="dawat" class="relative px-6 pt-20 pb-20 text-center">
   <Edge color="var(--color-maroon-deep)" />
 
+  <div data-reveal>
+    <p class="text-[1.15rem] leading-snug text-balance">{host.en}</p>
+    <p class="mt-2 whitespace-pre-line italic">{invite.en}</p>
+  </div>
+  <h1 class="mt-6 font-script text-maroon" aria-label={groom.name}>
+    <span class="block text-[clamp(2.1rem,10vw,2.7rem)] leading-[1.3]" data-write>{first}</span>
+    <span class="block text-[clamp(2.7rem,14.2vw,4rem)] leading-[1.3] whitespace-nowrap" data-write>{rest.join(' ')}</span>
+  </h1>
+
+  <Divider class="my-12 text-gold" />
+
   <div lang="ur" data-reveal>
     <p class="text-[1.35rem]">{host.ur}</p>
     <p class="text-[1.05rem] text-ink/85">{invite.urBefore}</p>
     <p class="text-[2.5rem] leading-[2.1] text-maroon">{groom.nameUr}</p>
     <p class="text-[1.05rem] whitespace-pre-line text-ink/85">{invite.urAfter}</p>
   </div>
-
-  <Divider class="my-12 text-gold" />
-
-  <div data-reveal>
-    <p class="text-[1.15rem] leading-snug text-balance">{host.en}</p>
-    <p class="mt-2 whitespace-pre-line text-ink/80 italic">{invite.en}</p>
-  </div>
-  <h1 class="mt-6 font-script text-maroon" aria-label={groom.name}>
-    <span class="block text-[clamp(2.7rem,13vw,3.4rem)] leading-[1.1]" data-write>{first}</span>
-    <span class="block text-[clamp(3.3rem,17.5vw,5rem)] leading-[1.1] whitespace-nowrap" data-write>{rest.join(' ')}</span>
-  </h1>
 </section>

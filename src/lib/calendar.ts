@@ -16,7 +16,7 @@ export function googleCalendarUrl(e: WeddingEvent): string {
     text: eventTitle(e),
     dates: `${toUtcStamp(eventStart(e))}/${toUtcStamp(eventEnd(e))}`,
     location: eventLocation(e),
-    details: `Rabta: ${wedding.rsvp.phones.join(', ')}`,
+    details: `Contact: ${wedding.contact.phones.join(', ')}`,
     ctz: 'Asia/Karachi',
   });
   return `https://calendar.google.com/calendar/render?${params}`;
@@ -41,7 +41,7 @@ export function icsContent(e: WeddingEvent): string {
     `DTEND:${toUtcStamp(eventEnd(e))}`,
     `SUMMARY:${icsEscape(eventTitle(e))}`,
     `LOCATION:${icsEscape(eventLocation(e))}`,
-    icsEscape(`DESCRIPTION:Rabta: ${wedding.rsvp.phones.join(', ')}`),
+    icsEscape(`DESCRIPTION:Contact: ${wedding.contact.phones.join(', ')}`),
     'BEGIN:VALARM',
     'TRIGGER:-PT3H',
     'ACTION:DISPLAY',

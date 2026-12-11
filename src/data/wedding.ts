@@ -35,6 +35,12 @@ export const wedding = {
     ur: 'بیگم محمد قمر الحق انجم',
   },
 
+  /** Card ke aakhir mein */
+  closing: {
+    label: 'منتظرِ نگاہ',
+    name: 'فیملی محمد قمر الحق انجم',
+  },
+
   /** Dawat ke alfaaz: naam se pehle aur naam ke baad. \n se nayi line shuru hoti hai. */
   invite: {
     en: 'cordially invites you to attend\nthe wedding of our beloved son',
@@ -57,12 +63,7 @@ export const wedding = {
     },
   ] as WeddingEvent[],
 
-  rsvp: {
-    /** Country code ke saath, bina + aur space ke. Misal: 923001234567 */
-    whatsapp: '923701813992',
-    /** WhatsApp par jane wala message. Mehman ka naam aakhir mein khud lag jata hai. */
-    yes: 'Assalam-o-Alaikum! Muhammad Mudasir Qamar ke walime ki dawat mili, bohat shukriya. InshaAllah zaroor aayenge.',
-    no: 'Assalam-o-Alaikum! Muhammad Mudasir Qamar ke walime ki dawat mili, bohat shukriya. Mazrat ke sath, hum shirkat nahi kar sakenge. Allah Pak mubarak kare.',
+  contact: {
     /** Call ke liye numbers */
     phones: ['0370-1813992', '0303-9259253'],
   },

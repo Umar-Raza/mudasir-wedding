@@ -14,6 +14,15 @@
   font-display: swap;
 }
 
+/* Saare hindse (tareekh, waqt, phone number) Lora mein, kyunke Bodoni ke hindse saaf nahi parhe jaate */
+@font-face {
+  font-family: 'Lora Numbers';
+  src: url('../assets/fonts/lora-numbers.woff2') format('woff2');
+  unicode-range: U+2D, U+30-3A;
+  font-weight: 400 500;
+  font-display: swap;
+}
+
 /* ---------- Theme: rang aur fonts ---------- */
 @theme {
   --color-maroon: #651119;
@@ -26,8 +35,8 @@
 
   --font-arabic: 'Al Qalam Quran', 'Traditional Arabic', serif;
   --font-urdu: 'Mehr Nastaliq', 'Jameel Noori Nastaleeq', serif;
-  --font-script: 'Italianno', cursive;
-  --font-serif: 'Libre Caslon Text', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-serif: 'Lora Numbers', 'Bodoni Moda', Georgia, serif;
 }
 
 @layer base {
@@ -41,6 +50,7 @@
     color: var(--color-ink);
     font-family: var(--font-serif);
     font-size: 1rem;
+    font-weight: 500; /* Bodoni ki bareek lakeerein phone par saaf dikhen */
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
@@ -95,8 +105,7 @@
   .btn:active {
     transform: scale(0.965);
   }
-  .btn-solid,
-  input:checked + .btn {
+  .btn-solid {
     --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='56'%3E%3Cpath d='M26 1H94C94 9 99 14 106 16C107 22 112 26 119 28C112 30 107 34 106 40C99 42 94 47 94 55H26C26 47 21 42 14 40C13 34 8 30 1 28C8 26 13 22 14 16C21 14 26 9 26 1Z' fill='%23651119' stroke='%23651119' stroke-width='1.2'/%3E%3Cpath d='M30 5.5H90C91 12 96 17 102 19C103 23.5 107 26.5 111.5 28C107 29.5 103 32.5 102 37C96 39 91 44 90 50.5H30C29 44 24 39 18 37C17 32.5 13 29.5 8.5 28C13 26.5 17 23.5 18 19C24 17 29 12 30 5.5Z' fill='none' stroke='%23c5a05a' stroke-width='.8'/%3E%3C/svg%3E");
     color: var(--color-cream);
   }
