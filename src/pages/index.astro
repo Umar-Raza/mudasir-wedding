@@ -6,7 +6,6 @@ import Couple from '../components/Couple.astro';
 import Events from '../components/Events.astro';
 import SaveDate from '../components/SaveDate.astro';
 import Footer from '../components/Footer.astro';
-import MusicToggle from '../components/MusicToggle.astro';
 import { eventStart, wedding } from '../data/wedding';
 import { formatDateEn, formatTime } from '../lib/format';
 
@@ -27,7 +26,6 @@ const description = `You are cordially invited. ${formatDateEn(eventStart(event)
     <Footer />
   </main>
 
-  <MusicToggle />
 </Base>
 
 <script>

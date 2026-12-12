@@ -200,9 +200,6 @@ const [event] = wedding.events;
   overlay?.addEventListener(
     'click',
     () => {
-      // Music isi click ke andar shuru hona chahiye (browser ka qanoon)
-      window.dispatchEvent(new CustomEvent('card:open'));
-
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce) {
         window.dispatchEvent(new CustomEvent('card:reveal'));

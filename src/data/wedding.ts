@@ -38,7 +38,7 @@ export const wedding = {
   /** Card ke aakhir mein */
   closing: {
     label: 'منتظرِ نگاہ',
-    name: 'فیملی محمد قمر الحق انجم',
+    name: 'اہل خانہ محمد قمر الحق انجم',
   },
 
   /** Dawat ke alfaaz: naam se pehle aur naam ke baad. \n se nayi line shuru hoti hai. */
@@ -58,7 +58,7 @@ export const wedding = {
       endTime: '16:00',
       meal: 'Lunch',
       venue: 'Lahore Palace Marquee',
-      address: 'Main Sumandri Road, near Police Station Roshan Wala, Faisalabad',
+      address: 'Main Samundri Road, near Police Station Roshan Wala, Faisalabad',
       mapUrl: 'https://maps.app.goo.gl/u8MxDBVeXAkueh2r9',
     },
   ] as WeddingEvent[],
@@ -67,9 +67,6 @@ export const wedding = {
     /** Call ke liye numbers */
     phones: ['0370-1813992', '0303-9259253'],
   },
-
-  /** Background music. public/ folder mein `music.mp3` rakhein. File na ho to music button chhup jayega. */
-  music: '/music.mp3',
 
   /** Card ke bilkul aakhir mein banane wale ka naam. Naam par click se is number ki WhatsApp chat khulti hai. */
   developer: {
